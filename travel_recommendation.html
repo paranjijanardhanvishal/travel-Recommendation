@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Recommendation</title>
+
+    <link rel="stylesheet" href="travel_recommendation.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            🌍 Travel Recommendation
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="travel_recommendation.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+
+        <div class="search-box">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search Beach, Temple or Country">
+
+            <button onclick="searchRecommendation()">
+                Search
+            </button>
+
+            <button onclick="clearResults()">
+                Reset
+            </button>
+        </div>
+    </nav>
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>EXPLORE<br>THE WORLD</h1>
+
+            <p>
+                Discover amazing destinations around the world.
+                Search for beautiful beaches, famous temples,
+                and exciting countries to plan your next trip.
+            </p>
+
+            <button class="book-btn">
+                Book Now
+            </button>
+
+        </div>
+
+    </section>
+
+    <section id="results"></section>
+
+    <script src="travel_recommendation.js"></script>
+
+</body>
+</html>
