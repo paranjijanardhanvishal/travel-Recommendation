@@ -16,10 +16,10 @@ function searchRecommendation() {
 
     resultDiv.innerHTML = "";
 
-    if(keyword === "") return;
+    if (keyword === "") return;
 
     // Beaches
-    if(keyword === "beach" || keyword === "beaches"){
+    if (keyword === "beach" || keyword === "beaches") {
 
         travelData.beaches.forEach(place => {
 
@@ -37,7 +37,7 @@ function searchRecommendation() {
     }
 
     // Temples
-    if(keyword === "temple" || keyword === "temples"){
+    if (keyword === "temple" || keyword === "temples") {
 
         travelData.temples.forEach(place => {
 
@@ -54,13 +54,38 @@ function searchRecommendation() {
         return;
     }
 
-    // Countries
+    // Country or Countries
+    if (keyword === "country" || keyword === "countries") {
 
-    travelData.countries.forEach(country=>{
+        travelData.countries.forEach(country => {
 
-        if(country.name.toLowerCase()===keyword){
+            country.cities.forEach(city => {
 
-            country.cities.forEach(city=>{
+                resultDiv.innerHTML += `
+                    <div class="card">
+                        <img src="${city.imageUrl}" alt="${city.name}">
+                        <h3>${city.name}</h3>
+                        <p>${city.description}</p>
+                    </div>
+                `;
+
+            });
+
+        });
+
+        return;
+    }
+
+    // Search by country name
+    let found = false;
+
+    travelData.countries.forEach(country => {
+
+        if (country.name.toLowerCase() === keyword) {
+
+            found = true;
+
+            country.cities.forEach(city => {
 
                 resultDiv.innerHTML += `
                     <div class="card">
@@ -76,12 +101,22 @@ function searchRecommendation() {
 
     });
 
+    if (!found) {
+
+        resultDiv.innerHTML = `
+            <h2 style="color:white;text-align:center;width:100%;">
+                No recommendations found.
+            </h2>
+        `;
+
+    }
+
 }
 
-function clearResults(){
+function clearResults() {
 
-    document.getElementById("searchInput").value="";
+    document.getElementById("searchInput").value = "";
 
-    document.getElementById("results").innerHTML="";
+    document.getElementById("results").innerHTML = "";
 
 }
